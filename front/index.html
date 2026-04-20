@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        flex-direction: column;
+        gap: 30px;
+      }
+      #input {
+        height: 50px;
+        font-size: 20px;
+        width: 400px;
+      }
+      .input-container {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      #add-button {
+        border-radius: 50%;
+        background-color: skyblue;
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+        border: none;
+      }
+      #add-button:hover {
+        background-color: rgb(50, 176, 225);
+      }
+      .todo {
+        display: flex;
+        gap: 40px;
+        background-color: antiquewhite;
+        padding: 15px;
+        font-size: 20px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .cont {
+        width: 500px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .todo-info {
+        display: flex;
+        gap: 20px;
+      }
+      .todo-edit {
+        border-radius: 10px;
+        border: none;
+        width: 80px;
+        padding: 10px;
+        font-size: 20px;
+        background-color: rgb(54, 228, 141);
+      }
+      .todo-delete {
+        border-radius: 10px;
+        border: none;
+        width: 80px;
+        padding: 10px;
+        font-size: 20px;
+        background-color: rgb(214, 85, 85);
+      }
+      .modal-background {
+        display: none;
+
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+      .modal {
+        background-color: white;
+        font-size: 20px;
+        width: 350px;
+        padding: 10px 20px 50px 20px;
+        border-radius: 25px;
+        margin: 20% auto;
+      }
+      .modal-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .modal-bottom {
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 20px;
+      }
+      #modal-input {
+        width: 250px;
+        height: 25px;
+        font-size: 1.25rem;
+      }
+      #edit-todo-completed-wrapper {
+        font-size: 1.25rem;
+      }
+      #save {
+        background-color: black;
+        color: white;
+        border: 20px;
+        cursor: pointer;
+        width: 80px;
+        height: 40px;
+        font-size: 1.2rem;
+
+        border-radius: 10px;
+      }
+      .todo-button {
+        display: flex;
+        gap: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>To do list</h1>
+    <form class="input-container">
+      <input id="input" type="text" placeholder="Write here.." />
+      <button id="add-button">+</button>
+    </form>
+    <div class="cont">
+      <!---  
+      <div class="todo">
+        <div class="todo-info">
+          <input type="checkbox" id="completed" checked />
+          <p class="todo-name">Drink water</p>
+        </div>
+        <div class="todo-button">
+          <button class="todo-edit">Edit</button>
+          <button class="todo-delete">Delete</button>
+        </div>
+      </div>
+       -->
+    </div>
+
+    <div class="modal-background">
+      <div class="modal">
+        <div class="modal-top">
+          <h1>Edit todo</h1>
+          <span id="close-modal" style="font-size: 35px">&#x2715;</span>
+        </div>
+        <div class="modal-bottom">
+          <input type="text" id="modal-input" placeholder="Catch" />
+          <div id="edit-todo-completed-wrapper">
+            <input id="edit-todo-completed" type="checkbox" />
+            Completed
+          </div>
+          <button id="save">Save</button>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
